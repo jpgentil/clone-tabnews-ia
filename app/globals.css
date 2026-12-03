@@ -1,0 +1,25 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffe4ec radial-gradient(#ffc6d6 1px, transparent 1px) 0 0 / 16px 16px;
+}
+svg {
+  width: min(90vw, 90vh);
+  height: auto;
+  shape-rendering: crispEdges;
+  animation: pulsar 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 8px 0 rgba(150, 20, 60, 0.15));
+}
+@keyframes pulsar {
+  0%, 100%, 30% { transform: scale(1); }
+  15% { transform: scale(1.04); }
+  45% { transform: scale(1.03); }
+}
+text {
+  font-family: var(--font-pixel), monospace;
+  fill: #7a2e1f;
+  text-anchor: middle;
+}
