@@ -1,12 +1,34 @@
 "use client";
 
-import { useEffect } from "react";
-import confetti from "canvas-confetti";
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 
-// Dispara o confete uma vez a cada carregamento da página
+// Carregada sob demanda para não pesar no carregamento inicial
+const ReactConfetti = dynamic(() => import("react-confetti"), { ssr: false });
+
+// Confete caindo do topo da página, uma vez a cada carregamento
 export default function Confetti() {
+  const [tamanho, setTamanho] = useState(null);
+
   useEffect(() => {
-    confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+    // Respeita quem pediu ao sistema para reduzir animações
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const atualizar = () => setTamanho({ width: innerWidth, height: innerHeight });
+    atualizar();
+    addEventListener("resize", atualizar);
+    return () => removeEventListener("resize", atualizar);
   }, []);
-  return null;
+
+  if (!tamanho) return null;
+
+  return (
+    <ReactConfetti
+      {...tamanho}
+      numberOfPieces={800}
+      tweenDuration={1500}
+      recycle={false}
+      style={{ position: "fixed", pointerEvents: "none" }}
+    />
+  );
 }
