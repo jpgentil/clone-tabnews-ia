@@ -1,5 +1,9 @@
 /* Cores e medidas seguindo o visual do TabNews (Primer, do GitHub) */
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 body {
   min-height: 100vh;
   display: flex;
@@ -38,8 +42,13 @@ h1 {
   font-size: 12px;
   color: #59636e;
 }
-a { color: #0969da; text-decoration: none; }
-a:hover { text-decoration: underline; }
+a {
+  color: #0969da;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
 footer {
   display: flex;
   align-items: center;

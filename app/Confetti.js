@@ -14,7 +14,8 @@ export default function Confetti() {
     // Respeita quem pediu ao sistema para reduzir animações
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const atualizar = () => setTamanho({ width: innerWidth, height: innerHeight });
+    const atualizar = () =>
+      setTamanho({ width: innerWidth, height: innerHeight });
     atualizar();
     addEventListener("resize", atualizar);
     return () => removeEventListener("resize", atualizar);
