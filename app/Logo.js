@@ -5,7 +5,7 @@ export default function Logo({ size }) {
       viewBox="0 0 24 24"
       width={size}
       height={size}
-      fill='currentColor'
+      fill="currentColor"
       aria-hidden="true"
     >
       <path

@@ -10,8 +10,6 @@ const ReactConfetti = dynamic(() => import("react-confetti"), { ssr: false });
 export default function Confetti() {
   const [tamanho, setTamanho] = useState(null);
 
-  if (typeof window === "undefined") return null;
-
   useEffect(() => {
     // Respeita quem pediu ao sistema para reduzir animações
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
