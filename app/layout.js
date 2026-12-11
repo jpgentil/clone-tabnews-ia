@@ -3,7 +3,7 @@ import "./globals.css";
 
 const mona = Mona_Sans({ subsets: ["latin"] });
 
-export const metadata = { title: "TabNews | Em construção" };
+export const metadata = { title: "TabNews | Em breve" };
 
 export default function RootLayout({ children }) {
   return (
