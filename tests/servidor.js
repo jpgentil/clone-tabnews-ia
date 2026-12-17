@@ -6,6 +6,9 @@ export const URL_BASE = `http://localhost:${PORTA}`;
 
 // Inicia o build de produção (`next start`) e espera responder
 export default async function iniciarServidor() {
+  // O `next start` não lê o .env.development; o servidor herda estas variáveis
+  process.loadEnvFile(".env.development");
+
   const servidor = spawn(
     process.execPath,
     ["node_modules/next/dist/bin/next", "start", "-p", String(PORTA)],
